@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aman Chhetri – Resume</title>
+<style>
+  @page { size: A4; margin: 11mm 13mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: 9.6pt/1.32 Arial, "Liberation Sans", Helvetica, sans-serif; color: #111; }
+  a { color: inherit; text-decoration: none; }
+  header { text-align: center; margin-bottom: 5pt; }
+  h1 { font-size: 19pt; font-weight: 700; letter-spacing: 0.3pt; }
+  .title { font-size: 10.5pt; font-weight: 700; margin-top: 1pt; }
+  .contact { margin-top: 2pt; }
+  h2 { font-size: 10.2pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4pt;
+       border-bottom: 0.8pt solid #111; margin: 7pt 0 3pt; padding-bottom: 1pt; }
+  h2 .note { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 9pt; }
+  .row { display: flex; justify-content: space-between; gap: 12pt; margin-top: 3.5pt; }
+  .row b { font-weight: 700; }
+  .sub { font-style: italic; }
+  ul { margin: 1pt 0 0 13pt; }
+  li { margin-top: 1pt; }
+  .skills div { margin-top: 1pt; }
+  .skills b { font-weight: 700; }
+  p { margin-top: 1pt; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Aman Chhetri</h1>
+  <div class="title">Data Analyst | Python, SQL, R | Master of Data Science</div>
+  <div class="contact">Hurstville, NSW | 0452 539 795 | amanchhetri.aus@gmail.com</div>
+  <div>linkedin.com/in/amanchhetri7 | github.com/xeetriaman | aman-portfolio-rouge-nine.vercel.app</div>
+  <div>Work rights: student visa, up to 24 hours a week in semester and full-time in university breaks</div>
+</header>
+
+<h2>Summary</h2>
+<p>Master of Data Science student at Macquarie University. I take messy public data, answer a real question with SQL and Python, and test every model against a simple baseline. Looking for a junior data analyst, BI or data internship role.</p>
+
+<h2>Technical Skills</h2>
+<div class="skills">
+  <div><b>Data analysis:</b> Python (Pandas, NumPy, scikit-learn, statsmodels, Matplotlib), SQL (joins, CTEs, window functions), R and R Markdown, statistics, forecasting, Excel</div>
+  <div><b>Databases:</b> PostgreSQL, MySQL, SQLite, MongoDB, relational database design</div>
+  <div><b>Tools and web:</b> Git and GitHub, Jupyter, pytest, React, Next.js, TypeScript, Node.js, REST APIs</div>
+</div>
+
+<h2>Projects <span class="note">– code and SQL: github.com/xeetriaman/data-projects · live dashboards on my portfolio</span></h2>
+
+<div class="row"><b>Women's Promotion Gap in Australian Workplaces (Python, SQL, statistics)</b><span>2026</span></div>
+<ul>
+  <li>Built an employer-level table from the Workplace Gender Equality Agency's 2024–25 data (8,115 employers, 5.2 million employees) and answered the promotion questions in SQL.</li>
+  <li>Overall, women were promoted into management at 0.91 times the rate of men, but at 0.975 when compared only with men at the same employer. Most of the gap comes from where women work, and the pattern held again in 2023–24.</li>
+</ul>
+
+<div class="row"><b>NSW Retail Sales Forecast, 2010–2025 (Python, SQL, statsmodels)</b><span>2026</span></div>
+<ul>
+  <li>Forecast NSW retail turnover a year ahead from ABS data and tested it on three years the model had not seen: Holt-Winters was out by 3.73% on an average month, against 6.41% for "same month last year".</li>
+  <li>Most of the edge came from the year after lockdown, and in a normal year like 2024–25 the simple baseline was slightly better (2.52% against 2.64%).</li>
+</ul>
+
+<div class="row"><b>Sydney House Price Model (Python, SQL, scikit-learn)</b><span>2026</span></div>
+<ul>
+  <li>Cleaned 210,551 NSW Valuer General sale records down to 37,910 Sydney house sales and tracked a 12% fall in the median price during 2018.</li>
+  <li>Gradient boosting cut the typical error to 13.1% from 14.7% for a suburb-median baseline. When the market fell, it over-predicted later sales by 4%, while linear regression was off by only 1.4%.</li>
+</ul>
+
+<div class="row"><b>IPL Match Analytics, 2008–2026 (Python, SQL, scikit-learn)</b><span>2026</span></div>
+<ul>
+  <li>Turned 1,243 ball-by-ball match files into a clean SQL dataset and found the toss winner wins only 51.4% of matches.</li>
+  <li>Built a live win-probability model that calls 80% of chases correctly after 10 overs. Retraining it for the high-scoring Impact Player era lifted accuracy on 2025–26 matches from 79% to 82%.</li>
+</ul>
+
+<h2>Experience</h2>
+<div class="row"><span><b>Python &amp; Data Science Intern</b>, <i>Panacea Solutions</i></span><span>Jul 2025 – Sep 2025</span></div>
+<ul>
+  <li>Wrote Python scripts that took over the repetitive cleaning and formatting steps in data preparation, and validated and transformed datasets with Pandas and NumPy so reports started from consistent data.</li>
+  <li>Wrote SQL queries to pull, filter and join data from relational databases for reporting.</li>
+</ul>
+<div class="row"><span><b>React Developer Intern</b>, <i>Ripplebytes, Kathmandu, Nepal</i></span><span>Apr 2025 – Jun 2025</span></div>
+<ul>
+  <li>Built the product, detail and cart pages of an e-commerce site in Next.js, React and TypeScript, wired to backend APIs.</li>
+</ul>
+<div class="row"><span><b>Frontend Web Developer Intern</b>, <i>Laxmi Soft Pvt. Ltd., Kathmandu, Nepal</i></span><span>Dec 2024 – Feb 2025</span></div>
+<ul>
+  <li>Turned Figma designs into responsive HTML and SCSS pages for three company systems: hotel, evaluation and municipality management.</li>
+</ul>
+
+<h2>Education</h2>
+<div class="row"><span><b>Master of Data Science</b>, <i>Macquarie University, Sydney, NSW</i></span><span>Expected Jun 2028</span></div>
+<p>Statistical Methods for Data Science · Database Systems · Python Programming</p>
+<div class="row"><span><b>Bachelor of Science in Computer Science and IT</b>, <i>Himalaya College of Engineering (Tribhuvan University), Nepal</i></span><span>2024</span></div>
+
+<h2>Certifications</h2>
+<p>IBM Data Science and Microsoft Power BI Data Analyst Professional Certificates (Coursera), both in progress</p>
+</body>
+</html>
