@@ -1,7 +1,7 @@
 import { type JobStatus } from "@/lib/admin/constants";
 import { createClient } from "@/lib/supabase/server";
 
-export { JOB_STATUSES, STATUS_LABEL, type JobStatus } from "@/lib/admin/constants";
+export { STATUS_LABEL, type JobStatus } from "@/lib/admin/constants";
 
 export type Job = {
   id: number;

@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
 import { Github } from "lucide-react";
+import { Block, ProjectHero, codeUrl, projectMetadata } from "@/components/project-page";
 import { SiteHeader } from "@/components/site-header";
 import { Button } from "@/components/ui/button";
 import { BarRows } from "@/components/charts/bar-rows";
@@ -9,24 +9,9 @@ import { SuburbExplorer } from "@/components/charts/suburb-explorer";
 import { StatRow, type Stat } from "@/components/stat-row";
 import data from "@/data/house-prices.json";
 
-export const metadata: Metadata = {
-  title: "Sydney House Price Model, 2018 | Aman Chhetri",
-  description:
-    "37,910 Sydney house sales from NSW Valuer General records: the 2018 price fall, what land costs by suburb and zoning, and a price model tested on later sales.",
-  openGraph: { title: "Sydney House Price Model, 2018", description: "37,910 Sydney house sales from NSW Valuer General records: the 2018 price fall, what land costs by suburb and zoning, and a price model tested on later sales.", type: "article" },
-};
+export const metadata = projectMetadata("Sydney House Price Model, 2018", "37,910 Sydney house sales from NSW Valuer General records: the 2018 price fall, what land costs by suburb and zoning, and a price model tested on later sales.");
 
-const CODE = "https://github.com/xeetriaman/data-projects/tree/main/sydney-house-prices";
-
-function Block({ title, intro, children }: { title: string; intro: string; children: React.ReactNode }) {
-  return (
-    <section className="border-t py-12">
-      <h2 className="text-2xl font-extrabold tracking-tight">{title}</h2>
-      <p className="mt-2 max-w-[62ch] leading-relaxed text-muted-foreground">{intro}</p>
-      <div className="mt-8">{children}</div>
-    </section>
-  );
-}
+const CODE = codeUrl("sydney-house-prices");
 
 export default function HousePricesPage() {
   const q = data.quarters;
@@ -47,26 +32,12 @@ export default function HousePricesPage() {
     <>
       <SiteHeader />
       <main className="container pb-20 pt-12 sm:pt-16">
-        <a href="/#projects" className="text-sm font-semibold text-primary hover:underline">
-          Back to projects
-        </a>
-        <h1 className="mt-4 max-w-[20ch] text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-5xl">
-          What sets the price of a Sydney house?
-        </h1>
-        <p className="mt-5 max-w-[62ch] text-lg leading-relaxed text-muted-foreground">
-          Every house sale the NSW Valuer General recorded in 2018. I cleaned the records with Python, asked the questions in
-          SQL, and tested price models on sales made after the training period, in a market that was falling.
-        </p>
-        <div className="mt-7 flex flex-wrap gap-3">
-          <Button asChild>
-            <a href="#game">Guess a price</a>
-          </Button>
-          <Button asChild variant="outline">
-            <a href={CODE} target="_blank" rel="noreferrer">
-              <Github /> View code and SQL
-            </a>
-          </Button>
-        </div>
+        <ProjectHero
+          question="What sets the price of a Sydney house?"
+          lead={<>Every house sale the NSW Valuer General recorded in 2018. I cleaned the records with Python, asked the questions in SQL, and tested price models on sales made after the training period, in a market that was falling.</>}
+          explore={{ href: "#game", label: "Guess a price" }}
+          code={CODE} titleWidth={20}
+        />
 
         <StatRow stats={stats} />
 

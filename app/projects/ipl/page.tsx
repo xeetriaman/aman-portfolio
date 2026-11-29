@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
 import { Github } from "lucide-react";
+import { Block, ProjectHero, codeUrl, projectMetadata } from "@/components/project-page";
 import { SiteHeader } from "@/components/site-header";
 import { Button } from "@/components/ui/button";
 import { LineChart } from "@/components/charts/line-chart";
@@ -8,24 +8,9 @@ import { WinCalculator } from "@/components/charts/win-calculator";
 import { StatRow, type Stat } from "@/components/stat-row";
 import ipl from "@/data/ipl.json";
 
-export const metadata: Metadata = {
-  title: "IPL Match Analytics, 2008–2026 | Aman Chhetri",
-  description:
-    "What decides a T20 match? Analysis of 1,243 IPL matches with Python and SQL, plus a live win-probability model.",
-  openGraph: { title: "IPL Match Analytics, 2008–2026", description: "What decides a T20 match? Analysis of 1,243 IPL matches with Python and SQL, plus a live win-probability model.", type: "article" },
-};
+export const metadata = projectMetadata("IPL Match Analytics, 2008–2026", "What decides a T20 match? Analysis of 1,243 IPL matches with Python and SQL, plus a live win-probability model.");
 
-const CODE = "https://github.com/xeetriaman/data-projects/tree/main/ipl-match-analytics";
-
-function Block({ title, intro, children }: { title: string; intro: string; children: React.ReactNode }) {
-  return (
-    <section className="border-t py-12">
-      <h2 className="text-2xl font-extrabold tracking-tight">{title}</h2>
-      <p className="mt-2 max-w-[62ch] leading-relaxed text-muted-foreground">{intro}</p>
-      <div className="mt-8">{children}</div>
-    </section>
-  );
-}
+const CODE = codeUrl("ipl-match-analytics");
 
 export default function IplPage() {
   const s = ipl.summary;
@@ -48,26 +33,12 @@ export default function IplPage() {
     <>
       <SiteHeader />
       <main className="container pb-20 pt-12 sm:pt-16">
-        <a href="/#projects" className="text-sm font-semibold text-primary hover:underline">
-          Back to projects
-        </a>
-        <h1 className="mt-4 max-w-[20ch] text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-5xl">
-          What decides an IPL match?
-        </h1>
-        <p className="mt-5 max-w-[62ch] text-lg leading-relaxed text-muted-foreground">
-          Every Indian Premier League match from 2008 to 2026, ball by ball. I built the dataset with Python, answered the
-          questions with SQL, and tested two prediction models on seasons they had never seen.
-        </p>
-        <div className="mt-7 flex flex-wrap gap-3">
-          <Button asChild>
-            <a href="#calculator">Try the win calculator</a>
-          </Button>
-          <Button asChild variant="outline">
-            <a href={CODE} target="_blank" rel="noreferrer">
-              <Github /> View code and SQL
-            </a>
-          </Button>
-        </div>
+        <ProjectHero
+          question="What decides an IPL match?"
+          lead={<>Every Indian Premier League match from 2008 to 2026, ball by ball. I built the dataset with Python, answered the questions with SQL, and tested two prediction models on seasons they had never seen.</>}
+          explore={{ href: "#calculator", label: "Try the win calculator" }}
+          code={CODE} titleWidth={20}
+        />
 
         <StatRow stats={stats} />
 

@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
 import { Github } from "lucide-react";
+import { Block, ProjectHero, codeUrl, projectMetadata } from "@/components/project-page";
 import { SiteHeader } from "@/components/site-header";
 import { Button } from "@/components/ui/button";
 import { BarRows } from "@/components/charts/bar-rows";
@@ -10,23 +10,9 @@ import data from "@/data/promotion-gap.json";
 const DESCRIPTION =
   "WGEA 2024–25 data for 8,115 Australian employers: how often women and men are promoted into management and resign, pooled and compared within the same employer.";
 
-export const metadata: Metadata = {
-  title: "Women's Promotion Gap in Australian Workplaces, 2024–25 | Aman Chhetri",
-  description: DESCRIPTION,
-  openGraph: { title: "Women's Promotion Gap in Australian Workplaces, 2024–25", description: DESCRIPTION, type: "article" },
-};
+export const metadata = projectMetadata("Women's Promotion Gap in Australian Workplaces, 2024–25", DESCRIPTION);
 
-const CODE = "https://github.com/xeetriaman/data-projects/tree/main/women-promotion-gap";
-
-function Block({ title, intro, children }: { title: string; intro: string; children: React.ReactNode }) {
-  return (
-    <section className="border-t py-12">
-      <h2 className="text-2xl font-extrabold tracking-tight">{title}</h2>
-      <p className="mt-2 max-w-[62ch] leading-relaxed text-muted-foreground">{intro}</p>
-      <div className="mt-8">{children}</div>
-    </section>
-  );
-}
+const CODE = codeUrl("women-promotion-gap");
 
 /** Colour an industry by whether its same-employer interval sits wholly below, wholly above, or across 1. */
 function tone([low, high]: number[]) {
@@ -67,27 +53,12 @@ export default function PromotionGapPage() {
     <>
       <SiteHeader />
       <main className="container pb-20 pt-12 sm:pt-16">
-        <a href="/#projects" className="text-sm font-semibold text-primary hover:underline">
-          Back to projects
-        </a>
-        <h1 className="mt-4 max-w-[22ch] text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-5xl">
-          Are women promoted into management as often as men?
-        </h1>
-        <p className="mt-5 max-w-[62ch] text-lg leading-relaxed text-muted-foreground">
-          The Workplace Gender Equality Agency&apos;s 2024–25 data covers {data.employers.toLocaleString()} Australian employers and{" "}
-          {(data.employees / 1e6).toFixed(2)} million staff. I compared how often women and men move into management and how
-          often they resign, first across everyone, then only against men at the same employer.
-        </p>
-        <div className="mt-7 flex flex-wrap gap-3">
-          <Button asChild>
-            <a href="#explore">Explore by industry</a>
-          </Button>
-          <Button asChild variant="outline">
-            <a href={CODE} target="_blank" rel="noreferrer">
-              <Github /> View code and SQL
-            </a>
-          </Button>
-        </div>
+        <ProjectHero
+          question="Are women promoted into management as often as men?"
+          lead={<>The Workplace Gender Equality Agency&apos;s 2024–25 data covers {data.employers.toLocaleString()} Australian employers and{" "} {(data.employees / 1e6).toFixed(2)} million staff. I compared how often women and men move into management and how often they resign, first across everyone, then only against men at the same employer.</>}
+          explore={{ href: "#explore", label: "Explore by industry" }}
+          code={CODE}
+        />
 
         <StatRow stats={stats} />
 

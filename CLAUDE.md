@@ -1,6 +1,6 @@
 # aman-portfolio
 
-Aman Chhetri's portfolio: Next.js 14 (TypeScript, App Router), Tailwind, Supabase (private `/admin`), deployed on Vercel from `main`.
+Aman Chhetri's portfolio: Next.js 16 (TypeScript, App Router, React 19), Tailwind, Supabase (private `/admin`), deployed on Vercel from `main`.
 
 ## Skills
 
@@ -11,7 +11,7 @@ Project skills live in `.claude/skills/`:
 
 ## Commands
 
-- `npm ci` then `npm run build` before every push. Do not push a failing build.
+- `npm ci`, `npm run typecheck`, then `npm run build` before every push. Do not push a failing build.
 - Screenshot changed pages with Playwright at 375px and 1440px and check them.
 
 ## Animated components (React Bits)
@@ -26,3 +26,7 @@ Use sparingly (hero text reveal, card hover, count-up numbers). Check a componen
 - Every number on a project page comes from that project's outputs in `xeetriaman/data-projects`.
 - Never commit secrets. Supabase keys live in Vercel environment variables; the service key never reaches the browser.
 - Never mention AI assistance in READMEs, commits or on the site. Commit as "Aman Chhetri <amanchhetri.aus@gmail.com>".
+
+## Project pages
+
+Every `/projects/<slug>` page uses `components/project-page.tsx` (`projectMetadata`, `codeUrl`, `ProjectHero`, `Block`) plus a JSON built by a script in `scripts/` from the project's outputs. A new project page reuses these; it does not copy another page's markup.
