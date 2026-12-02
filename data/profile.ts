@@ -90,6 +90,17 @@ export type Project = {
 // New data projects get added to the top of this list as they ship.
 export const projects: Project[] = [
   {
+    title: "Sydney Fuel Prices: ETL Pipeline and Warehouse, 2026",
+    result: { value: "0.36¢", label: "a litre between the cheapest and dearest weekday, against 9.9¢ between brands" },
+    summary:
+      "An ETL pipeline that loads 1,376,013 NSW FuelCheck price changes from twelve mixed CSV and Excel files into a SQLite star schema, with six data quality checks on every load. The day of the week moved Sydney U91 prices by only 0.36 cents a litre and no timing rule beat a fixed weekly fill, while the cheapest station in a postcode was a median 6.5 cents below average.",
+    stack: ["Python", "SQL", "ETL", "Data warehousing", "Data quality"],
+    links: [
+      { label: "Open dashboard", href: "/projects/sydney-fuel-prices" },
+      { label: "Code and SQL", href: "https://github.com/xeetriaman/data-projects/tree/main/sydney-fuel-prices" },
+    ],
+  },
+  {
     title: "Women's Promotion Gap in Australian Workplaces, 2024–25",
     result: { value: "0.975", label: "women promoted per man at the same employer (pooled: 0.91)" },
     summary:
