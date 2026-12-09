@@ -90,6 +90,17 @@ export type Project = {
 // New data projects get added to the top of this list as they ship.
 export const projects: Project[] = [
   {
+    title: "Opal Patronage Recovery: A PySpark Pipeline, 2016–2026",
+    result: { value: "99.1%", label: "of pre-COVID trips across the network, but trains 87.2% and buses 80.7%" },
+    summary:
+      "A PySpark pipeline that cleans ten years of Opal trip counts for train, metro, bus, ferry and light rail into bronze, silver and gold Parquet layers, with data quality checks in Spark SQL. The network is back to 99.1% of its pre-COVID trips only because metro and light rail grew; school student trips are at 59.2%.",
+    stack: ["Python", "PySpark", "Spark SQL", "Parquet", "Data engineering"],
+    links: [
+      { label: "Open dashboard", href: "/projects/opal-patronage-recovery" },
+      { label: "Code and SQL", href: "https://github.com/xeetriaman/data-projects/tree/main/opal-patronage-recovery" },
+    ],
+  },
+  {
     title: "Sydney Fuel Prices: ETL Pipeline and Warehouse, 2026",
     result: { value: "0.36¢", label: "a litre between the cheapest and dearest weekday, against 9.9¢ between brands" },
     summary:

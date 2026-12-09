@@ -10,7 +10,7 @@ type Errors = { holt_winters: number; seasonal_naive: number };
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 /** Rounds a step up to 1, 2 or 5 times a power of ten so the axis reads cleanly. */
-function niceStep(range: number) {
+export function niceStep(range: number) {
   const raw = range / 4;
   const power = 10 ** Math.floor(Math.log10(raw));
   return [1, 2, 5, 10].map((m) => m * power).find((s) => s >= raw) ?? raw;
