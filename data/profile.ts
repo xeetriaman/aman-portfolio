@@ -90,6 +90,17 @@ export type Project = {
 // New data projects get added to the top of this list as they ship.
 export const projects: Project[] = [
   {
+    title: "NSW Open Data Governance Audit, 2026",
+    result: { value: "1.0%", label: "of 17,229 NSW datasets pass all six governance rules; 9.5% are machine-readable" },
+    summary:
+      "A data governance audit of every dataset in the data.nsw.gov.au catalogue, with six metadata rules and a freshness check written in SQL and scored by agency. Half the catalogue is PDF publications, licences are mostly unstated, and 101 of 106 file datasets promising daily to monthly updates were overdue.",
+    stack: ["Python", "SQL", "Data governance", "Metadata", "Data quality"],
+    links: [
+      { label: "Open dashboard", href: "/projects/nsw-open-data-governance" },
+      { label: "Code and SQL", href: "https://github.com/xeetriaman/data-projects/tree/main/nsw-open-data-governance" },
+    ],
+  },
+  {
     title: "Opal Patronage Recovery: A PySpark Pipeline, 2016–2026",
     result: { value: "99.1%", label: "of pre-COVID trips across the network, but trains 87.2% and buses 80.7%" },
     summary:
