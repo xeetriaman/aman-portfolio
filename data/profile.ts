@@ -90,6 +90,17 @@ export type Project = {
 // New data projects get added to the top of this list as they ship.
 export const projects: Project[] = [
   {
+    title: "What Stops NSW Parents Using Childcare? A Choice Survey Analysis, 2023",
+    result: { value: "34.9%", label: "of the time parents picked high out-of-pocket costs as the biggest of nine barriers" },
+    summary:
+      "Market research on NSW Treasury's 2023 survey of 2,015 parents of young children: best-worst scaling in SQL ranks 28 barriers to formal childcare, and a conditional logit choice model weighs the features of competing government plans, tested on parents it never saw. Cost is the biggest barrier by far, any daily subsidy lifts a plan about as much at $5 as at $40, and care outside normal hours matters as much as money.",
+    stack: ["Python", "SQL", "Market research", "Best-worst scaling", "Choice modelling"],
+    links: [
+      { label: "Open dashboard", href: "/projects/nsw-childcare-barriers" },
+      { label: "Code and SQL", href: "https://github.com/xeetriaman/data-projects/tree/main/nsw-childcare-barriers" },
+    ],
+  },
+  {
     title: "NSW Open Data Governance Audit, 2026",
     result: { value: "1.0%", label: "of 17,229 NSW datasets pass all six governance rules; 9.5% are machine-readable" },
     summary:
