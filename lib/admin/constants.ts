@@ -1,3 +1,8 @@
+/** Data roles and retail shifts are separate books: no list or total ever mixes them. */
+export const TRACKS = ["data", "retail"] as const;
+export type Track = (typeof TRACKS)[number];
+export const TRACK_LABEL: Record<Track, string> = { data: "Data", retail: "Retail" };
+
 export const JOB_STATUSES = ["queued", "applied", "replied", "interview", "offer", "rejected", "skipped", "closed"] as const;
 export type JobStatus = (typeof JOB_STATUSES)[number];
 

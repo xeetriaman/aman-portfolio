@@ -11,7 +11,7 @@ Project skills live in `.claude/skills/`:
 
 ## Commands
 
-- `npm ci`, `npm run typecheck`, then `npm run build` before every push. Do not push a failing build.
+- `npm ci`, `npm run typecheck`, `npm test`, then `npm run build` before every push. Do not push a failing build.
 - Screenshot changed pages with Playwright at 375px and 1440px and check them.
 
 ## Animated components (React Bits)
@@ -26,6 +26,12 @@ Use sparingly (hero text reveal, card hover, count-up numbers). Check a componen
 - Every number on a project page comes from that project's outputs in `xeetriaman/data-projects`.
 - Never commit secrets. Supabase keys live in Vercel environment variables; the service key never reaches the browser.
 - Never mention AI assistance in READMEs, commits or on the site. Commit as "Aman Chhetri <amanchhetri.aus@gmail.com>".
+
+## Two tracks
+
+Data and retail never mix. `/` and `data/profile.ts` are data; `/retail` and `data/retail.ts` are retail. In Supabase, `jobs.track` is `data` (the default) or `retail`; every admin list and total is for one track, and `skill_demand` counts data jobs only.
+
+`npm run build` rewrites both resume PDFs in `public/` from those files. Commit them with the change. Give a new project two `resume` bullets; without them the resume uses its `summary`.
 
 ## Project pages
 

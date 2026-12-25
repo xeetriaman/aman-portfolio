@@ -3,21 +3,22 @@
 @tailwind utilities;
 
 @layer base {
-  /* Paper, ink and one chart blue; marigold only marks what is still planned */
+  /* White paper, ink and one accent per track: blue for data, green for retail.
+     Marigold only marks what is still waiting. */
   :root {
-    --background: 220 33% 98%;
+    --background: 0 0% 100%;
     --foreground: 221 38% 14%;
     --muted-foreground: 220 14% 41%;
-    --secondary: 220 30% 94%;
-    --border: 220 26% 89%;
-    --input: 220 26% 89%;
+    --secondary: 220 24% 96%;
+    --border: 220 18% 88%;
+    --input: 220 18% 88%;
     --primary: 226 78% 53%;
     --primary-foreground: 0 0% 100%;
     --ring: 226 78% 53%;
     --marigold: 40 82% 50%;
     --positive: 156 62% 30%;
     --negative: 2 66% 47%;
-    --radius: 0.5rem;
+    --radius: 0.375rem;
   }
   .dark {
     --background: 221 45% 11%;
@@ -32,6 +33,14 @@
     --marigold: 39 87% 62%;
     --positive: 152 48% 58%;
     --negative: 2 80% 70%;
+  }
+  [data-track="retail"] {
+    --primary: 152 58% 27%;
+    --ring: 152 58% 27%;
+  }
+  .dark [data-track="retail"] {
+    --primary: 150 48% 62%;
+    --ring: 150 48% 62%;
   }
   * { @apply border-border; }
   html { scroll-behavior: smooth; scroll-padding-top: 5rem; }

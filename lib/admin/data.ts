@@ -1,13 +1,16 @@
-import { type JobStatus } from "@/lib/admin/constants";
+import type { JobStatus, Track } from "@/lib/admin/constants";
 import { createClient } from "@/lib/supabase/server";
 
-export { STATUS_LABEL, type JobStatus } from "@/lib/admin/constants";
+export { STATUS_LABEL, type JobStatus, type Track } from "@/lib/admin/constants";
 
 export type Job = {
   id: number;
+  track: Track;
   role: string;
   company: string;
   location: string | null;
+  /** Km from Hurstville, retail jobs only. */
+  distance_km: number | null;
   source: string | null;
   link: string;
   apply_url: string | null;
@@ -71,10 +74,9 @@ function rows<T>({ data, error }: { data: unknown; error: { message: string } | 
   return (data ?? []) as T[];
 }
 
-export async function getJobs(status?: JobStatus[]) {
-  let query = (await createClient()).from("jobs").select("*").order("found_on", { ascending: false }).order("chance", { ascending: false, nullsFirst: false });
-  if (status) query = query.in("status", status);
-  return rows<Job>(await query);
+export async function getJobs(track: Track) {
+  const query = (await createClient()).from("jobs").select("*").eq("track", track);
+  return rows<Job>(await query.order("found_on", { ascending: false }).order("chance", { ascending: false, nullsFirst: false }));
 }
 
 export async function getJob(id: number) {

@@ -19,7 +19,7 @@ export function SourceBadge({ source, className }: { source: string | null; clas
   const label = known?.label ?? source;
   return (
     <span
-      className={cn("inline-flex items-center gap-1.5 rounded border px-1.5 py-px text-[11px] font-semibold leading-4 tracking-wide text-foreground/80", className)}
+      className={cn("inline-flex items-center gap-1.5 rounded border px-1.5 py-px text-[11px] font-semibold leading-4 text-foreground/80", className)}
       title={`Listed on ${label}`}
     >
       <span aria-hidden className={cn("size-1.5 rounded-full", known?.dot ?? "bg-muted-foreground")} />

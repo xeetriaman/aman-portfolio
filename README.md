@@ -4,7 +4,7 @@ Personal portfolio site for Aman Chhetri, Master of Data Science student at Macq
 
 ## Tech stack
 
-- Next.js 14 (App Router) and TypeScript
+- Next.js 16 (App Router) and TypeScript
 - Tailwind CSS with shadcn/ui-style components (Radix Slot, class-variance-authority)
 - next-themes for light and dark mode, lucide-react icons
 - Deployed on Vercel
@@ -20,14 +20,22 @@ Open http://localhost:3000.
 
 ## Editing content
 
-All text lives in `data/profile.ts`: profile, skills, experience, projects, education and certifications. Add a new project to the top of the `projects` array and redeploy.
+The site has two tracks that never mix:
+
+- `/` is the data portfolio. Its text lives in `data/profile.ts`. Add a new project to the top of the `projects` array.
+- `/retail` is the retail profile. Its text lives in `data/retail.ts`.
+
+## Resumes
+
+`npm run build` writes both PDFs in `public/` from those two files, so a new project is on the next resume download without extra work. The newest projects get their `resume` bullets (or their `summary` if there are none) and older ones a line each, always on one page. To write them without a build: `node scripts/build-resumes.mjs`.
 
 ## Project structure
 
 ```
-app/            layout, page and global styles
-components/     header, theme toggle, notebook cell, section wrapper
-components/ui/  button, card and badge components
-data/           site content
-public/         resume PDF
+app/            pages, layout and global styles; app/admin is the private job ledger
+components/     page sections, charts and admin tables
+data/           site content and project results
+lib/            Supabase clients and admin helpers (tests: npm test)
+public/         resume PDFs and icons
+scripts/        resume builder and project data scripts
 ```

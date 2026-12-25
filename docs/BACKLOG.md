@@ -13,3 +13,4 @@ Every item: follow CLAUDE.md, run `npm run build`, screenshot changed pages at 3
 - [x] (2026-11-28) **Home page polish.** One tasteful motion moment in the hero and a clear "what I can do for your team" section. The hero already had its text reveal; added the section, four strengths each linked to the project that proves it.
 - [ ] **Performance and accessibility audit.** Run the impeccable audit and Lighthouse on the main pages and fix the top issues.
 - [ ] **Resume and contact section polish.** Clear download button, LinkedIn and GitHub links, work rights stated plainly.
+- [x] (2026-12-26) **Two tracks and a cleaner layout.** Data and retail pages with their own resumes, resumes rebuilt on every build, and the admin as a job ledger.

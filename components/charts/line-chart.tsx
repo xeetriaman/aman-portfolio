@@ -82,10 +82,7 @@ export function LineChart({
             />
             {s.values.map((v, i) => (
               <circle key={i} cx={x(i)} cy={y(v)} r={3} className={FILL[s.tone]}>
-                <title>
-                  {labels[i]}: {v}
-                  {unit}
-                </title>
+                <title>{`${labels[i]}: ${v}${unit}`}</title>
               </circle>
             ))}
           </g>

@@ -11,6 +11,8 @@ export const profile = {
   github: "https://github.com/xeetriaman",
   resume: "/Aman_Chhetri_Resume.pdf",
   location: "Hurstville, Sydney",
+  resumeSummary:
+    "Master of Data Science student at Macquarie University. I take messy public data, answer a real question with SQL and Python, and test every model against a simple baseline. Looking for a junior data analyst, BI or data internship role.",
 };
 
 export const skills: { group: string; items: string[] }[] = [
@@ -85,15 +87,22 @@ export type Project = {
   /** Headline number for data projects, copied from the project's outputs. */
   result?: { value: string; label: string };
   links?: { label: string; href: string }[];
+  /** Resume bullets. Without them the resume uses the summary, so a new project always appears. */
+  resume?: string[];
 };
 
 // New data projects get added to the top of this list as they ship.
+// The resume PDF is rebuilt from this list on every build (scripts/build-resumes.mjs).
 export const projects: Project[] = [
   {
     title: "What Stops NSW Parents Using Childcare? A Choice Survey Analysis, 2023",
     result: { value: "34.9%", label: "of the time parents picked high out-of-pocket costs as the biggest of nine barriers" },
     summary:
       "Market research on NSW Treasury's 2023 survey of 2,015 parents of young children: best-worst scaling in SQL ranks 28 barriers to formal childcare, and a conditional logit choice model weighs the features of competing government plans, tested on parents it never saw. Cost is the biggest barrier by far, any daily subsidy lifts a plan about as much at $5 as at $40, and care outside normal hours matters as much as money.",
+    resume: [
+      "Analysed NSW Treasury's 2023 survey of 2,015 parents with best-worst scaling in SQL (Python, SQLite, window functions), reshaping a 678-column file into 145,080 validated rows and showing high out-of-pocket costs were picked as the biggest of nine childcare barriers 34.9% of the time.",
+      "Built a conditional logit choice model (statsmodels) valuing 26 government plan features; on 403 held-out parents it predicted 40.4% of choices against 37.5% for the best simple rule, and showed a $5 daily subsidy lifted a plan's odds as much as $40 (x1.46 vs x1.23).",
+    ],
     stack: ["Python", "SQL", "Market research", "Best-worst scaling", "Choice modelling"],
     links: [
       { label: "Open dashboard", href: "/projects/nsw-childcare-barriers" },
@@ -105,6 +114,10 @@ export const projects: Project[] = [
     result: { value: "1.0%", label: "of 17,229 NSW datasets pass all six governance rules; 9.5% are machine-readable" },
     summary:
       "A data governance audit of every dataset in the data.nsw.gov.au catalogue, with six metadata rules and a freshness check written in SQL and scored by agency. Half the catalogue is PDF publications, licences are mostly unstated, and 101 of 106 file datasets promising daily to monthly updates were overdue.",
+    resume: [
+      "Audited all 17,229 datasets in the NSW Government open data catalogue (data.nsw.gov.au) against six metadata governance rules written as a SQL view in SQLite; found only 171 (1.0%) fully compliant and 9.5% machine-readable, and scored 50 agencies.",
+      "Built a tested Python pipeline (CKAN API extract, SQLite load of 29,275 resources, pytest) that flagged 101 of 106 datasets promising daily to monthly updates as overdue and identified 467 datasets one named-contact fix away from full compliance.",
+    ],
     stack: ["Python", "SQL", "Data governance", "Metadata", "Data quality"],
     links: [
       { label: "Open dashboard", href: "/projects/nsw-open-data-governance" },
@@ -116,6 +129,10 @@ export const projects: Project[] = [
     result: { value: "99.1%", label: "of pre-COVID trips across the network, but trains 87.2% and buses 80.7%" },
     summary:
       "A PySpark pipeline that cleans ten years of Opal trip counts for train, metro, bus, ferry and light rail into bronze, silver and gold Parquet layers, with data quality checks in Spark SQL. The network is back to 99.1% of its pre-COVID trips only because metro and light rail grew; school student trips are at 59.2%.",
+    resume: [
+      "Built a PySpark and Spark SQL pipeline that cleans 143,956 Transport for NSW Opal trip records (5 modes, Jul 2016 to Oct 2026) into bronze, silver and gold Parquet layers, with 3 automated data quality checks and unit tests on local Spark.",
+      "Showed Sydney public transport is back to 99.1% of pre-COVID trips only because metro and light rail grew, while trains (87.2%), buses (80.7%) and school student trips (59.2%) lag; published it as an interactive Next.js dashboard.",
+    ],
     stack: ["Python", "PySpark", "Spark SQL", "Parquet", "Data engineering"],
     links: [
       { label: "Open dashboard", href: "/projects/opal-patronage-recovery" },
@@ -127,6 +144,10 @@ export const projects: Project[] = [
     result: { value: "0.36¢", label: "a litre between the cheapest and dearest weekday, against 9.9¢ between brands" },
     summary:
       "An ETL pipeline that loads 1,376,013 NSW FuelCheck price changes from twelve mixed CSV and Excel files into a SQLite star schema, with six data quality checks on every load. The day of the week moved Sydney U91 prices by only 0.36 cents a litre and no timing rule beat a fixed weekly fill, while the cheapest station in a postcode was a median 6.5 cents below average.",
+    resume: [
+      "Built a Python and SQL ETL pipeline that loads 1,376,013 NSW FuelCheck price changes from 12 monthly files (mixed CSV and Excel layouts) into a SQLite star schema, with rule-based cleaning and 6 automated SQL data quality checks that stop the load on failure; unit-tested with pytest.",
+      "Answered pricing questions with SQL window functions and backtested a fill-up timing rule against baselines on unseen months: the weekday moved Sydney U91 by only 0.36c/L and no timing rule beat a fixed weekly fill, while choosing the cheapest station in a postcode saved a median 6.5c/L (about $169 a year).",
+    ],
     stack: ["Python", "SQL", "ETL", "Data warehousing", "Data quality"],
     links: [
       { label: "Open dashboard", href: "/projects/sydney-fuel-prices" },
@@ -138,6 +159,10 @@ export const projects: Project[] = [
     result: { value: "0.975", label: "women promoted per man at the same employer (pooled: 0.91)" },
     summary:
       "WGEA data for 8,115 employers and 5.24 million staff, analysed in SQL and Python. Pooled, women were promoted into management at 0.91 times the rate of men, but against men at the same employer the ratio is 0.975, so most of the gap comes from where women work; finance still shows a clear same-employer gap (0.79).",
+    resume: [
+      "Analysed 2024–25 WGEA data for 8,115 Australian employers (5.24M staff) in SQL and Python, showing women were promoted into management at 0.91x the rate of men pooled but 0.975x (95% CI 0.94–1.01) against men at the same employer, using Mantel-Haenszel ratios with employer-level bootstrap intervals.",
+      "Validated the findings on a second year of WGEA data (2023–24, 7,201 employers): the same-employer resignation ratio held at 1.03 (vs 1.02), and the pooled promotion gap (0.96 and 0.90) disappeared at the same employer (1.08 and 1.03) in both years.",
+    ],
     stack: ["Python", "SQL", "pandas", "Statistics", "Workforce analytics"],
     links: [
       { label: "Open dashboard", href: "/projects/women-promotion-gap" },
@@ -149,6 +174,10 @@ export const projects: Project[] = [
     result: { value: "3.73%", label: "average forecast error a year ahead, against 6.41% for the baseline" },
     summary:
       "Fifteen years of ABS monthly retail turnover for NSW by store type, analysed in SQL and forecast a year ahead with Holt-Winters. Backtested over three years, it averaged 3.73% error against 6.41% for a same-month-last-year baseline, and 1.41% for total retail.",
+    resume: [
+      "Forecast NSW retail turnover a year ahead from 15 years of ABS monthly data using Holt-Winters in Python (statsmodels); backtested over three financial years, it averaged 3.73% error against 6.41% for a same-month-last-year baseline, and 1.41% for total retail.",
+      "Analysed retail turnover by store type in SQL with window functions, showing a 70.9% December lift for department stores and a 52.7% fall during the 2021 Delta lockdown while total retail fell only 3.8%; published as an interactive dashboard.",
+    ],
     stack: ["Python", "SQL", "pandas", "statsmodels", "Forecasting"],
     links: [
       { label: "Open dashboard", href: "/projects/nsw-retail-forecast" },
@@ -160,6 +189,10 @@ export const projects: Project[] = [
     result: { value: "13.1%", label: "typical price error on later sales, against 14.7% for the baseline" },
     summary:
       "Cleaned 210,551 NSW Valuer General sale records to 37,910 Sydney house sales, tracked a 12% price fall through 2018 in SQL, and tested price models on later sales: gradient boosting beat the suburb-median baseline (13.1% vs 14.7% typical error).",
+    resume: [
+      "Cleaned 210,551 NSW Valuer General sale records down to 37,910 Sydney house sales with Python and pandas.",
+      "Built a gradient boosting price model that beat the suburb-median baseline on later sales (13.1% vs 14.7% typical error).",
+    ],
     stack: ["Python", "SQL", "pandas", "scikit-learn", "Machine learning"],
     links: [
       { label: "Open dashboard", href: "/projects/sydney-house-prices" },
@@ -171,6 +204,10 @@ export const projects: Project[] = [
     result: { value: "80%", label: "of chases called correctly after 10 overs" },
     summary:
       "What decides a T20 match? Analysed all 1,243 IPL matches ball by ball with Python and SQL, found the toss barely matters, and built a live win-probability model that calls 80% of chases correctly after 10 overs.",
+    resume: [
+      "Turned 1,243 ball-by-ball match files into a clean dataset with Python and analysed it in SQL: the toss winner wins only 51% of matches.",
+      "Built a live win-probability model that calls 80% of chases correctly after 10 overs on unseen seasons, and published an interactive dashboard.",
+    ],
     stack: ["Python", "SQL", "pandas", "scikit-learn", "Data visualisation"],
     links: [
       { label: "Open dashboard", href: "/projects/ipl" },

@@ -22,3 +22,19 @@ export function timeAgo(iso: string) {
   const days = Math.round(hours / 24);
   return days === 1 ? "yesterday" : `${days} days ago`;
 }
+
+/** How long a listing stays trusted after it was last found, matching the usual 30-day ad. */
+const LISTING_DAYS = 30;
+
+/** A job still waiting to be applied to whose ad has closed or is too old to trust. */
+export function isOutdated(job: { status: string; closes_on: string | null; found_on: string }) {
+  if (job.status !== "queued") return false;
+  return job.closes_on ? daysUntil(job.closes_on) < 0 : daysUntil(job.found_on) < -LISTING_DAYS;
+}
+
+/** Closes today or within the next `days` days. */
+export function closesWithin(job: { closes_on: string | null }, days: number) {
+  if (!job.closes_on) return false;
+  const left = daysUntil(job.closes_on);
+  return left >= 0 && left <= days;
+}

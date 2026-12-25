@@ -19,6 +19,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
   const missing = new Set(job.missing_skills.map((s) => s.toLowerCase()));
   const facts = [
     job.location,
+    job.distance_km != null && `${Number(job.distance_km).toFixed(1)} km from Hurstville`,
     `Added ${shortDate(job.found_on)}`,
     job.closes_on && `Closes ${shortDate(job.closes_on)}`,
     job.applied_on && `Applied ${shortDate(job.applied_on)}`,
@@ -30,12 +31,12 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
         <ArrowLeft className="size-4" /> Jobs
       </Link>
 
-      <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">{job.role}</h1>
+      <h1 className="mt-4 text-2xl font-extrabold tracking-tight">{job.role}</h1>
       <p className="mt-2 flex flex-wrap items-center gap-3 text-lg">
         {job.company}
         <SourceBadge source={job.source} />
       </p>
-      <p className="mt-1 text-sm text-muted-foreground">{facts.join(" · ")}</p>
+      <p className="mt-1 text-sm text-muted-foreground">{facts.join(", ")}</p>
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <Button asChild>
@@ -47,13 +48,15 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
         <StatusSelect id={job.id} status={job.status} />
       </div>
 
-      <Section title="Your chance">
+      {(job.chance != null || job.skills.length > 0) && (
+        <Section title="Your chance">
         <div className="flex flex-wrap items-center gap-x-8 gap-y-3 border-t pt-4">
           <ChanceMeter value={job.chance} />
           <MatchMeter skills={job.skills} missing={job.missing_skills} size="lg" />
         </div>
         {job.chance_reason && <p className="mt-3 max-w-[65ch] text-[15px] text-muted-foreground">{job.chance_reason}</p>}
-      </Section>
+        </Section>
+      )}
 
       {job.skills.length > 0 && (
         <Section title="Skills in the ad">
