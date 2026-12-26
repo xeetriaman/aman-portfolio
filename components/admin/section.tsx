@@ -1,14 +1,42 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-export function PageTitle({ title, children }: { title: string; children?: React.ReactNode }) {
+export function PageTitle({ title, action, children }: { title: string; action?: React.ReactNode; children?: React.ReactNode }) {
   return (
-    <div>
-      <h1 className="text-2xl font-extrabold tracking-tight">{title}</h1>
-      {children && <p className="mt-1 max-w-[65ch] text-[15px] text-muted-foreground">{children}</p>}
+    <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
+      <div>
+        <h1 className="text-2xl font-extrabold tracking-tight">{title}</h1>
+        {children && <p className="mt-1 max-w-[65ch] text-[15px] text-muted-foreground">{children}</p>}
+      </div>
+      {action}
     </div>
   );
 }
+
+/** Tabs that filter a page through its address, each with how many rows it holds. */
+export function Tabs({ label, tabs }: { label: string; tabs: { href: string; label: string; count: number; active: boolean }[] }) {
+  return (
+    <nav aria-label={label} className="mt-6 flex gap-5 overflow-x-auto border-b text-sm [scrollbar-width:none]">
+      {tabs.map((t) => (
+        <Link
+          key={t.label}
+          href={t.href}
+          scroll={false}
+          aria-current={t.active ? "true" : undefined}
+          className={cn(
+            "-mb-px shrink-0 border-b-2 py-2.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+            t.active ? "border-primary font-semibold" : "border-transparent text-muted-foreground hover:text-foreground"
+          )}
+        >
+          {t.label} <span className="ml-1 font-normal tabular-nums text-muted-foreground">{t.count}</span>
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
+/** Column headings shared by every admin table. */
+export const TABLE_HEAD = "border-b bg-secondary text-left text-muted-foreground [&>th]:whitespace-nowrap [&>th]:px-3 [&>th]:py-2 [&>th]:font-medium";
 
 export function Section({ title, more, children }: { title: string; more?: { href: string; label: string }; children: React.ReactNode }) {
   return (

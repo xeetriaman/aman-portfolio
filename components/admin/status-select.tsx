@@ -1,54 +1,57 @@
 "use client";
 
-import { useState, useTransition } from "react";
-import { setJobStatus } from "@/app/admin/actions";
+import { useOptimistic, useState, useTransition } from "react";
 import { Spinner } from "@/components/admin/spinner";
-import { StatusDot } from "@/components/admin/status-dot";
-import { JOB_STATUSES, STATUS_LABEL, type JobStatus } from "@/lib/admin/constants";
+import { toast } from "@/components/admin/toaster";
 import { cn } from "@/lib/utils";
 
-/** A plain select that saves as soon as the status changes, showing the new status straight away. */
-export function StatusSelect({ id, status }: { id: number; status: JobStatus }) {
-  const [current, setCurrent] = useState(status);
+type Props = {
+  value: string;
+  labels: Record<string, string>;
+  dots: Record<string, string>;
+  /** Saves the new value. What it returns is handed back when the change is undone. */
+  action: (next: string, restore?: string | null) => Promise<string | null>;
+  label: string;
+};
+
+/** A plain select that saves as soon as it changes, showing the new status straight away. */
+export function StatusSelect({ value, labels, dots, action, label }: Props) {
+  const [current, showNow] = useOptimistic(value);
   const [saving, startSaving] = useTransition();
   const [failed, setFailed] = useState(false);
 
-  function save(next: JobStatus) {
-    const previous = current;
-    setCurrent(next);
+  function save(next: string) {
     setFailed(false);
-    const form = new FormData();
-    form.set("id", String(id));
-    form.set("status", next);
     startSaving(async () => {
+      showNow(next);
       try {
-        await setJobStatus(form);
+        const replaced = await action(next);
+        toast({ message: `Moved to ${labels[next]}.`, undo: () => action(value, replaced) });
       } catch {
-        setCurrent(previous);
         setFailed(true);
+        toast({ message: "Couldn't save. Check your connection and try again." });
       }
     });
   }
 
   return (
     <span className="relative inline-flex items-center">
-      <StatusDot status={current} className="pointer-events-none absolute left-3" />
+      <span aria-hidden className={cn("pointer-events-none absolute left-3 size-2 rounded-full", dots[current])} />
       <select
         value={current}
-        aria-label="Application status"
+        aria-label={label}
         aria-busy={saving}
         aria-invalid={failed}
-        title={failed ? "Couldn't save. Try again." : undefined}
-        onChange={(e) => save(e.target.value as JobStatus)}
+        onChange={(e) => save(e.target.value)}
         className={cn(
           "h-9 cursor-pointer appearance-none rounded-md border bg-background pl-7 pr-8 text-sm font-medium transition-colors hover:border-foreground/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
           saving && "text-muted-foreground",
           failed && "border-negative"
         )}
       >
-        {JOB_STATUSES.map((s) => (
-          <option key={s} value={s}>
-            {STATUS_LABEL[s]}
+        {Object.entries(labels).map(([key, text]) => (
+          <option key={key} value={key}>
+            {text}
           </option>
         ))}
       </select>

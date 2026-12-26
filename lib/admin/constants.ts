@@ -27,3 +27,22 @@ export const STATUS_DOT: Record<JobStatus, string> = {
   skipped: "bg-muted-foreground/50",
   closed: "bg-muted-foreground/50",
 };
+
+export const RECRUITER_LABEL = {
+  new: "Not contacted",
+  emailed: "Emailed",
+  followed_up: "Followed up",
+  replied: "Replied",
+  bounced: "Bounced",
+  do_not_contact: "Do not contact",
+} as const;
+export type RecruiterStatus = keyof typeof RECRUITER_LABEL;
+
+export const RECRUITER_DOT: Record<RecruiterStatus, string> = {
+  new: "bg-muted-foreground/50",
+  emailed: "bg-primary",
+  followed_up: "bg-primary",
+  replied: "bg-positive",
+  bounced: "bg-negative",
+  do_not_contact: "bg-negative",
+};

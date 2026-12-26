@@ -31,6 +31,8 @@ Use sparingly (hero text reveal, card hover, count-up numbers). Check a componen
 
 Data and retail never mix. `/` and `data/profile.ts` are data; `/retail` and `data/retail.ts` are retail. In Supabase, `jobs.track` is `data` (the default) or `retail`; every admin list and total is for one track, and `skill_demand` counts data jobs only.
 
+The admin has one set of rules for lists: `lib/admin/jobs.ts` holds the filters, sorting, search and the meaning of "applied" and "heard back", used by the jobs page, the figures and the CSV export. Keep new views on it.
+
 `npm run build` rewrites both resume PDFs in `public/` from those files. Commit them with the change. Give a new project two `resume` bullets; without them the resume uses its `summary`.
 
 ## Project pages

@@ -32,7 +32,7 @@ export default async function ProjectsPage() {
     <>
       <PageTitle title="Projects">One portfolio project a week, ready on Sunday. Planned on Monday, published by Friday.</PageTitle>
       {projects.length ? (
-        <ul className="mt-8 divide-y border-y">
+        <ul className="mt-6 divide-y border-y">
           {projects.map((p) => (
             <li key={p.id} className="grid gap-5 py-6 md:grid-cols-[1fr_16rem] md:gap-10">
               <div className="min-w-0">

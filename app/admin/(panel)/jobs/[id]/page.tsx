@@ -6,7 +6,7 @@ import { CopyButton } from "@/components/admin/copy-button";
 import { MatchMeter } from "@/components/admin/match-meter";
 import { SourceBadge } from "@/components/admin/source-badge";
 import { Chip, Section } from "@/components/admin/section";
-import { StatusSelect } from "@/components/admin/status";
+import { JobStatus } from "@/components/admin/job-status";
 import { Button } from "@/components/ui/button";
 import { getJob } from "@/lib/admin/data";
 import { shortDate } from "@/lib/admin/format";
@@ -45,16 +45,19 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
           </a>
         </Button>
         {job.cover_letter && <CopyButton text={job.cover_letter} label="Copy cover letter" />}
-        <StatusSelect id={job.id} status={job.status} />
+        <JobStatus job={job} />
+        <Button asChild variant="ghost">
+          <Link href={`/admin/jobs/${job.id}/edit`}>Edit</Link>
+        </Button>
       </div>
 
       {(job.chance != null || job.skills.length > 0) && (
         <Section title="Your chance">
-        <div className="flex flex-wrap items-center gap-x-8 gap-y-3 border-t pt-4">
-          <ChanceMeter value={job.chance} />
-          <MatchMeter skills={job.skills} missing={job.missing_skills} size="lg" />
-        </div>
-        {job.chance_reason && <p className="mt-3 max-w-[65ch] text-[15px] text-muted-foreground">{job.chance_reason}</p>}
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-3 border-t pt-4">
+            <ChanceMeter value={job.chance} />
+            <MatchMeter skills={job.skills} missing={job.missing_skills} size="lg" />
+          </div>
+          {job.chance_reason && <p className="mt-3 max-w-[65ch] text-[15px] text-muted-foreground">{job.chance_reason}</p>}
         </Section>
       )}
 

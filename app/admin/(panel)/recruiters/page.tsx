@@ -1,77 +1,75 @@
-import { Empty, PageTitle } from "@/components/admin/section";
+import { setRecruiterStatus } from "@/app/admin/actions";
+import { Empty, PageTitle, TABLE_HEAD, Tabs } from "@/components/admin/section";
+import { StatusSelect } from "@/components/admin/status-select";
+import { RECRUITER_DOT, RECRUITER_LABEL } from "@/lib/admin/constants";
 import { getRecruiters, type Recruiter } from "@/lib/admin/data";
-import { daysUntil, shortDate } from "@/lib/admin/format";
-import { cn } from "@/lib/utils";
+import { shortDate } from "@/lib/admin/format";
+import { recruiterTask } from "@/lib/admin/recruiters";
 
-const STATUS: Record<Recruiter["status"], { label: string; dot: string }> = {
-  new: { label: "Not contacted", dot: "bg-muted-foreground/50" },
-  emailed: { label: "Emailed", dot: "bg-primary" },
-  followed_up: { label: "Followed up", dot: "bg-primary" },
-  replied: { label: "Replied", dot: "bg-positive" },
-  bounced: { label: "Bounced", dot: "bg-negative" },
-  do_not_contact: { label: "Do not contact", dot: "bg-negative" },
-};
-
-// What, if anything, needs Aman for this recruiter. Lower rank shows first.
-function action(r: Recruiter): { rank: number; label: string } | null {
-  if (r.status === "replied") return { rank: 0, label: "Reply in Gmail" };
-  if (r.status === "emailed" && r.first_emailed_on && daysUntil(r.first_emailed_on) <= -7) return { rank: 1, label: "Follow-up due" };
-  if (r.status === "new" && !r.email && r.linkedin) return { rank: 2, label: "Connect on LinkedIn" };
-  return null;
+function lastContact(r: Recruiter) {
+  if (r.followed_up_on) return `Followed up ${shortDate(r.followed_up_on)}`;
+  if (r.first_emailed_on) return `Emailed ${shortDate(r.first_emailed_on)}`;
+  return "Not yet";
 }
 
-export default async function RecruitersPage() {
-  const recruiters = (await getRecruiters()).sort((a, b) => (action(a)?.rank ?? 9) - (action(b)?.rank ?? 9));
-  const replied = recruiters.filter((r) => r.status === "replied");
-  const needs = recruiters.filter(action).length;
+export default async function RecruitersPage({ searchParams }: { searchParams: Promise<{ show?: string }> }) {
+  const [{ show }, all] = await Promise.all([searchParams, getRecruiters()]);
+  const recruiters = [...all].sort((a, b) => (recruiterTask(a)?.rank ?? 9) - (recruiterTask(b)?.rank ?? 9));
+  const groups = [
+    { key: "all", label: "All", rows: recruiters },
+    { key: "needs", label: "Needs you", rows: recruiters.filter(recruiterTask) },
+    { key: "contacted", label: "Contacted", rows: recruiters.filter((r) => r.first_emailed_on) },
+    { key: "new", label: "Not contacted", rows: recruiters.filter((r) => r.status === "new") },
+  ];
+  const active = groups.find((g) => g.key === show) ?? groups[0];
 
   return (
     <>
       <PageTitle title="Recruiters">
-        Sydney data recruiters contacted from your Gmail. One follow-up after five business days, never more.
-        {replied.length > 0 && ` ${replied.length} replied: answer them yourself from Gmail.`}
-        {needs > 0 && <span className="font-semibold text-foreground"> {needs} need you, shown first.</span>}
+        Sydney data recruiters contacted from your Gmail. Each gets one follow-up at most. Set Do not contact to stop emails to someone.
       </PageTitle>
-      {recruiters.length ? (
-        <ul className="mt-8 divide-y border-y">
-          {recruiters.map((r) => (
-            <li key={r.id} className="grid gap-2 py-4 sm:grid-cols-[1fr_10rem_9rem] sm:items-center sm:gap-6">
-              <div className="min-w-0">
-                <p className="font-semibold">
-                  {r.linkedin ? (
-                    <a href={r.linkedin} target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">
-                      {r.name}
+      <Tabs label="Filter recruiters" tabs={groups.map((g) => ({ href: `/admin/recruiters?show=${g.key}`, label: g.label, count: g.rows.length, active: g === active }))} />
+      {active.rows.length ? (
+        <table className="mt-4 w-full border-y text-sm max-md:block">
+          <thead className="max-md:hidden">
+            <tr className={TABLE_HEAD}>
+              <th scope="col">Recruiter</th>
+              <th scope="col">Contact</th>
+              <th scope="col">Last contact</th>
+              <th scope="col">Next step</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y max-md:block">
+            {active.rows.map((r) => (
+              <tr key={r.id} className="max-md:block max-md:space-y-1.5 max-md:py-3.5 md:hover:bg-secondary/60 md:[&>td]:px-3 md:[&>td]:py-2.5">
+                <td className="max-md:block">
+                  <p className="text-[15px] font-semibold">{r.name}</p>
+                  <p className="text-muted-foreground">{[r.title, r.firm].filter(Boolean).join(", ")}</p>
+                </td>
+                <td className="max-md:flex max-md:flex-wrap max-md:gap-x-4">
+                  {r.email && (
+                    <a href={`mailto:${r.email}`} className="block break-all text-brand hover:underline">
+                      {r.email}
                     </a>
-                  ) : (
-                    r.name
                   )}
-                </p>
-                <p className="truncate text-sm text-muted-foreground">
-                  {[r.title, r.firm].filter(Boolean).join(", ")}
-                  {r.email && ` · ${r.email}`}
-                </p>
-              </div>
-              <span className="flex flex-col items-start gap-1 text-sm">
-                <span className="flex items-center gap-2">
-                  <span aria-hidden className={cn("size-2 rounded-full", STATUS[r.status].dot)} />
-                  {STATUS[r.status].label}
-                </span>
-                {action(r) && (
-                  <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">{action(r)!.label}</span>
-                )}
-              </span>
-              <span className="text-sm text-muted-foreground">
-                {r.followed_up_on
-                  ? `Followed up ${shortDate(r.followed_up_on)}`
-                  : r.first_emailed_on
-                    ? `Emailed ${shortDate(r.first_emailed_on)}`
-                    : ""}
-              </span>
-            </li>
-          ))}
-        </ul>
+                  {r.linkedin && (
+                    <a href={r.linkedin} target="_blank" rel="noreferrer" className="block text-brand hover:underline">
+                      LinkedIn
+                    </a>
+                  )}
+                </td>
+                <td className="whitespace-nowrap text-muted-foreground max-md:block">{lastContact(r)}</td>
+                <td className="font-semibold max-md:block max-md:empty:hidden">{recruiterTask(r)?.label}</td>
+                <td className="max-md:block">
+                  <StatusSelect value={r.status} labels={RECRUITER_LABEL} dots={RECRUITER_DOT} action={setRecruiterStatus.bind(null, r.id)} label={`Status of ${r.name}`} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       ) : (
-        <Empty className="mt-8">No recruiters yet. The weekly outreach run adds them here.</Empty>
+        <Empty className="mt-4">Nobody here. The weekly outreach run adds new recruiters.</Empty>
       )}
     </>
   );

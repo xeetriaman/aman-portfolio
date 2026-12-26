@@ -14,3 +14,4 @@ Every item: follow CLAUDE.md, run `npm run build`, screenshot changed pages at 3
 - [ ] **Performance and accessibility audit.** Run the impeccable audit and Lighthouse on the main pages and fix the top issues.
 - [ ] **Resume and contact section polish.** Clear download button, LinkedIn and GitHub links, work rights stated plainly.
 - [x] (2026-12-26) **Two tracks and a cleaner layout.** Data and retail pages with their own resumes, resumes rebuilt on every build, and the admin as a job ledger.
+- [x] (2026-12-26) **Admin dashboard.** Sidebar, overview with what needs attention, job search, sorting, bulk changes with undo, add and edit, CSV export, analytics and an automation log. Study page removed.

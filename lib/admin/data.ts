@@ -1,4 +1,5 @@
-import type { JobStatus, Track } from "@/lib/admin/constants";
+import { cache } from "react";
+import type { JobStatus, RecruiterStatus, Track } from "@/lib/admin/constants";
 import { createClient } from "@/lib/supabase/server";
 
 export { STATUS_LABEL, type JobStatus, type Track } from "@/lib/admin/constants";
@@ -50,19 +51,10 @@ export type Recruiter = {
   title: string | null;
   email: string | null;
   linkedin: string | null;
-  status: "new" | "emailed" | "followed_up" | "replied" | "bounced" | "do_not_contact";
+  status: RecruiterStatus;
   first_emailed_on: string | null;
   followed_up_on: string | null;
   notes: string | null;
-};
-
-export type Course = {
-  id: number;
-  name: string;
-  provider: string;
-  total_parts: number;
-  done_parts: number;
-  target_date: string | null;
 };
 
 export type SkillDemand = { skill: string; ads: number; have: boolean };
@@ -74,10 +66,11 @@ function rows<T>({ data, error }: { data: unknown; error: { message: string } | 
   return (data ?? []) as T[];
 }
 
-export async function getJobs(track: Track) {
+// Cached per request: the sidebar counts and the page read the same rows.
+export const getJobs = cache(async (track: Track) => {
   const query = (await createClient()).from("jobs").select("*").eq("track", track);
   return rows<Job>(await query.order("found_on", { ascending: false }).order("chance", { ascending: false, nullsFirst: false }));
-}
+});
 
 export async function getJob(id: number) {
   return rows<Job>(await (await createClient()).from("jobs").select("*").eq("id", id)).at(0) ?? null;
@@ -87,18 +80,14 @@ export async function getProjects() {
   return rows<Project>(await (await createClient()).from("projects").select("*").order("week_of", { ascending: false }));
 }
 
-export async function getRecruiters() {
+export const getRecruiters = cache(async () => {
   return rows<Recruiter>(await (await createClient()).from("recruiters").select("*").order("created_at", { ascending: false }));
-}
-
-export async function getCourses() {
-  return rows<Course>(await (await createClient()).from("courses").select("*").order("sort"));
-}
+});
 
 export async function getSkillDemand() {
   return rows<SkillDemand>(await (await createClient()).from("skill_demand").select("*").order("ads", { ascending: false }).order("skill"));
 }
 
-export async function getLastRuns() {
-  return rows<Run>(await (await createClient()).from("runs").select("kind, ran_at, summary").order("ran_at", { ascending: false }).limit(20));
+export async function getRuns() {
+  return rows<Run>(await (await createClient()).from("runs").select("kind, ran_at, summary").order("ran_at", { ascending: false }).limit(40));
 }
