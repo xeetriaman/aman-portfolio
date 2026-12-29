@@ -1,7 +1,7 @@
 export const profile = {
   name: "Aman Chhetri",
   role: "Data analyst and developer",
-  headline: "Data Analyst | Python, SQL, R | Master of Data Science",
+  headline: "Junior Data Analyst | SQL, Python, R | Master of Data Science student",
   lede:
     "Master of Data Science student at Macquarie University. I clean, analyse and explain data with Python, SQL and R, and I build the web apps that put it in front of people.",
   about:
@@ -12,14 +12,16 @@ export const profile = {
   resume: "/Aman_Chhetri_Resume.pdf",
   location: "Hurstville, Sydney",
   resumeSummary:
-    "Master of Data Science student at Macquarie University. I take messy public data, answer a real question with SQL and Python, and test every model against a simple baseline. Looking for a junior data analyst, BI or data internship role.",
+    "Master of Data Science student at Macquarie University with three internships across data and web development. I build tested SQL and Python pipelines on large Australian public datasets and turn the results into clear findings and interactive dashboards. Looking for a junior data analyst, BI or data internship role in Sydney.",
+  availability: "International student, available 24 hours a week in semester and full-time in university breaks. 1 week's notice.",
 };
 
 export const skills: { group: string; items: string[] }[] = [
-  { group: "Data analysis", items: ["Python", "Pandas", "NumPy", "scikit-learn", "Matplotlib", "R", "R Markdown", "Data cleaning", "EDA", "Statistics", "Excel"] },
-  { group: "Databases", items: ["SQL", "MySQL", "PostgreSQL", "MongoDB", "Relational design"] },
-  { group: "Web development", items: ["React", "Next.js", "TypeScript", "Node.js", "Express", "REST APIs", "HTML/SCSS", "Tailwind"] },
-  { group: "Tools", items: ["Git", "GitHub", "Jupyter", "VS Code", "Figma", "C"] },
+  { group: "Data analysis", items: ["Python", "Pandas", "NumPy", "R", "R Markdown", "Matplotlib", "Excel", "Data cleaning", "Dashboards"] },
+  { group: "Statistics and modelling", items: ["scikit-learn", "statsmodels", "Forecasting", "Regression", "Model validation"] },
+  { group: "SQL and data engineering", items: ["SQL", "PySpark", "Spark SQL", "ETL pipelines", "Data quality checks", "MySQL", "PostgreSQL", "SQLite"] },
+  { group: "Web development", items: ["React", "Next.js", "TypeScript", "Node.js", "Express", "REST APIs", "MongoDB"] },
+  { group: "Tools", items: ["Git", "GitHub", "pytest", "Jupyter"] },
 ];
 
 /** What I can do for a team, each backed by a project that shows it. */
@@ -87,7 +89,9 @@ export type Project = {
   /** Headline number for data projects, copied from the project's outputs. */
   result?: { value: string; label: string };
   links?: { label: string; href: string }[];
-  /** Resume bullets. Without them the resume uses the summary, so a new project always appears. */
+  /** Kept in full at the top of the resume, ahead of newer projects. */
+  featured?: true;
+  /** Resume bullets, two lines each at most. Without them the resume uses the summary, so a new project always appears. */
   resume?: string[];
 };
 
@@ -100,8 +104,8 @@ export const projects: Project[] = [
     summary:
       "Market research on NSW Treasury's 2023 survey of 2,015 parents of young children: best-worst scaling in SQL ranks 28 barriers to formal childcare, and a conditional logit choice model weighs the features of competing government plans, tested on parents it never saw. Cost is the biggest barrier by far, any daily subsidy lifts a plan about as much at $5 as at $40, and care outside normal hours matters as much as money.",
     resume: [
-      "Analysed NSW Treasury's 2023 survey of 2,015 parents with best-worst scaling in SQL (Python, SQLite, window functions), reshaping a 678-column file into 145,080 validated rows and showing high out-of-pocket costs were picked as the biggest of nine childcare barriers 34.9% of the time.",
-      "Built a conditional logit choice model (statsmodels) valuing 26 government plan features; on 403 held-out parents it predicted 40.4% of choices against 37.5% for the best simple rule, and showed a $5 daily subsidy lifted a plan's odds as much as $40 (x1.46 vs x1.23).",
+      "Analysed a NSW Treasury survey of 2,015 parents in SQL and Python, ranking 28 barriers to childcare; out-of-pocket cost came out as the biggest.",
+      "Built a choice model that beat the best simple rule on unseen parents (40.4% vs 37.5%) and found a $5 daily subsidy worked about as well as $40.",
     ],
     stack: ["Python", "SQL", "Market research", "Best-worst scaling", "Choice modelling"],
     links: [
@@ -115,8 +119,8 @@ export const projects: Project[] = [
     summary:
       "A data governance audit of every dataset in the data.nsw.gov.au catalogue, with six metadata rules and a freshness check written in SQL and scored by agency. Half the catalogue is PDF publications, licences are mostly unstated, and 101 of 106 file datasets promising daily to monthly updates were overdue.",
     resume: [
-      "Audited all 17,229 datasets in the NSW Government open data catalogue (data.nsw.gov.au) against six metadata governance rules written as a SQL view in SQLite; found only 171 (1.0%) fully compliant and 9.5% machine-readable, and scored 50 agencies.",
-      "Built a tested Python pipeline (CKAN API extract, SQLite load of 29,275 resources, pytest) that flagged 101 of 106 datasets promising daily to monthly updates as overdue and identified 467 datasets one named-contact fix away from full compliance.",
+      "Audited all 17,229 datasets in the NSW Government open data catalogue against six metadata rules in SQL; only 1.0% passed them all.",
+      "Built a tested Python pipeline that flagged 101 of 106 regularly updated datasets as overdue and found 467 that one fix would make compliant.",
     ],
     stack: ["Python", "SQL", "Data governance", "Metadata", "Data quality"],
     links: [
@@ -129,9 +133,10 @@ export const projects: Project[] = [
     result: { value: "99.1%", label: "of pre-COVID trips across the network, but trains 87.2% and buses 80.7%" },
     summary:
       "A PySpark pipeline that cleans ten years of Opal trip counts for train, metro, bus, ferry and light rail into bronze, silver and gold Parquet layers, with data quality checks in Spark SQL. The network is back to 99.1% of its pre-COVID trips only because metro and light rail grew; school student trips are at 59.2%.",
+    featured: true,
     resume: [
-      "Built a PySpark and Spark SQL pipeline that cleans 143,956 Transport for NSW Opal trip records (5 modes, Jul 2016 to Oct 2026) into bronze, silver and gold Parquet layers, with 3 automated data quality checks and unit tests on local Spark.",
-      "Showed Sydney public transport is back to 99.1% of pre-COVID trips only because metro and light rail grew, while trains (87.2%), buses (80.7%) and school student trips (59.2%) lag; published it as an interactive Next.js dashboard.",
+      "Built a PySpark and Spark SQL pipeline that cleans 143,956 Transport for NSW trip records into bronze, silver and gold Parquet layers, with automated data quality checks and unit tests.",
+      "Found that trips are back to 99.1% of pre-COVID levels only because metro and light rail grew; trains sit at 87.2% and buses at 80.7%.",
     ],
     stack: ["Python", "PySpark", "Spark SQL", "Parquet", "Data engineering"],
     links: [
@@ -144,9 +149,10 @@ export const projects: Project[] = [
     result: { value: "0.36¢", label: "a litre between the cheapest and dearest weekday, against 9.9¢ between brands" },
     summary:
       "An ETL pipeline that loads 1,376,013 NSW FuelCheck price changes from twelve mixed CSV and Excel files into a SQLite star schema, with six data quality checks on every load. The day of the week moved Sydney U91 prices by only 0.36 cents a litre and no timing rule beat a fixed weekly fill, while the cheapest station in a postcode was a median 6.5 cents below average.",
+    featured: true,
     resume: [
-      "Built a Python and SQL ETL pipeline that loads 1,376,013 NSW FuelCheck price changes from 12 monthly files (mixed CSV and Excel layouts) into a SQLite star schema, with rule-based cleaning and 6 automated SQL data quality checks that stop the load on failure; unit-tested with pytest.",
-      "Answered pricing questions with SQL window functions and backtested a fill-up timing rule against baselines on unseen months: the weekday moved Sydney U91 by only 0.36c/L and no timing rule beat a fixed weekly fill, while choosing the cheapest station in a postcode saved a median 6.5c/L (about $169 a year).",
+      "Built a Python and SQL ETL pipeline that loads 1.38 million price changes from 12 mixed CSV and Excel files into a star schema, with 6 data quality checks that stop a bad load.",
+      "Showed that choosing the cheapest station in a postcode saves a median 6.5c a litre (about $169 a year), while timing the fill-up saves almost nothing.",
     ],
     stack: ["Python", "SQL", "ETL", "Data warehousing", "Data quality"],
     links: [
@@ -174,9 +180,10 @@ export const projects: Project[] = [
     result: { value: "3.73%", label: "average forecast error a year ahead, against 6.41% for the baseline" },
     summary:
       "Fifteen years of ABS monthly retail turnover for NSW by store type, analysed in SQL and forecast a year ahead with Holt-Winters. Backtested over three years, it averaged 3.73% error against 6.41% for a same-month-last-year baseline, and 1.41% for total retail.",
+    featured: true,
     resume: [
-      "Forecast NSW retail turnover a year ahead from 15 years of ABS monthly data using Holt-Winters in Python (statsmodels); backtested over three financial years, it averaged 3.73% error against 6.41% for a same-month-last-year baseline, and 1.41% for total retail.",
-      "Analysed retail turnover by store type in SQL with window functions, showing a 70.9% December lift for department stores and a 52.7% fall during the 2021 Delta lockdown while total retail fell only 3.8%; published as an interactive dashboard.",
+      "Forecast NSW retail turnover a year ahead from 15 years of ABS data with Holt-Winters; backtested over three years, it averaged 3.73% error against 6.41% for the baseline.",
+      "Analysed sales by store type with SQL window functions, showing a 70.9% December lift for department stores.",
     ],
     stack: ["Python", "SQL", "pandas", "statsmodels", "Forecasting"],
     links: [
@@ -237,16 +244,15 @@ export const projects: Project[] = [
 ];
 
 export const education = [
-  { degree: "Master of Data Science", school: "Macquarie University, Sydney", when: "2026 – expected Jun 2028" },
+  { degree: "Master of Data Science", school: "Macquarie University, Sydney", when: "2026 – expected Jun 2028", units: "Database Systems, Statistical Methods for Data Science, Foundations of Computer Programming (Python)" },
   {
     degree: "BSc Computer Science & Information Technology",
     school: "Himalaya College of Engineering (Tribhuvan University), Nepal",
-    when: "Completed 2024",
+    when: "2024",
   },
 ];
 
 export const certifications = [
-  "IBM Data Science Professional Certificate (in progress)",
   "Python and Data Science Training",
   "MERN Stack Development Training",
 ];

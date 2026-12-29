@@ -4,13 +4,13 @@ import assert from "node:assert/strict";
 import { createWriteStream } from "node:fs";
 import { finished } from "node:stream/promises";
 import PDFDocument from "pdfkit";
-import { certifications, education, experience, profile, projects, skills } from "../data/profile.ts";
+import { education, experience, profile, projects, skills } from "../data/profile.ts";
 import { facts, retail, retailExperience, shiftSkills } from "../data/retail.ts";
 
 const PHONE = "0452 539 795";
 const SITE = "aman-portfolio-rouge-nine.vercel.app";
 const MARGIN = 40;
-const CREATED = new Date("2026-12-26T00:00:00Z");
+const CREATED = new Date("2026-12-27T00:00:00Z");
 const INK = "#14181f";
 const MUTED = "#4a5160";
 
@@ -32,93 +32,106 @@ function startPdf(title, accent, scale = 1) {
 
   return {
     doc,
-    header(headline, links) {
-      font(true, 21).text(profile.name, { characterSpacing: -0.3 });
-      font(true, 10.5, accent).text(plain(headline), { lineGap: 2 });
-      font(false, 9, MUTED).text(plain(`Hurstville, NSW  |  ${PHONE}  |  ${profile.email}`), { lineGap: 1 });
-      if (links) font(false, 9, MUTED).text(plain(links));
+    header(headline, links = []) {
+      font(true, 23).text(profile.name);
+      font(true, 10.5, accent).text(plain(headline), { lineGap: 3 });
+      const contact = [["Hurstville, NSW"], [PHONE, `tel:${PHONE.replace(/ /g, "")}`], [profile.email, `mailto:${profile.email}`]];
+      for (const line of [contact, links]) {
+        line.forEach(([label, link], i) => {
+          const last = i === line.length - 1;
+          font(false, 9, MUTED).text(label, { link: link ?? null, continued: !last, lineGap: 1.5 });
+          if (!last) doc.text("  |  ", { link: null, continued: true });
+        });
+      }
     },
     heading(text) {
-      doc.moveDown(0.65);
-      font(true, 10.5, accent).text(text);
-      const y = doc.y + 1.5;
-      doc.moveTo(MARGIN, y).lineTo(MARGIN + width, y).lineWidth(0.6).strokeColor("#c5cad4").stroke();
-      doc.y = y + 4;
+      doc.moveDown(0.7);
+      font(true, 11, accent).text(text);
+      const y = doc.y + 1;
+      doc.moveTo(MARGIN, y).lineTo(MARGIN + width, y).lineWidth(0.7).strokeColor(accent).stroke();
+      doc.y = y + 4.5;
     },
-    text: (text) => font(false, 9.2).text(plain(text), { lineGap: 1.1 }),
+    text: (text) => font(false, 9.3).text(plain(text), { lineGap: 1.3 }),
     pair(label, text) {
-      font(true, 9.2).text(plain(`${label}: `), { continued: true, lineGap: 1.1 });
-      font(false, 9.2).text(plain(text));
+      font(true, 9.3).text(plain(`${label}: `), { continued: true, lineGap: 1.3 });
+      font(false, 9.3).text(plain(text));
     },
-    row(title, sub, when = "") {
-      const y = doc.y + 2;
-      const whenWidth = when ? doc.font("Helvetica").fontSize(9 * scale).widthOfString(plain(when)) : 0;
-      if (when) font(false, 9, MUTED).text(plain(when), MARGIN, y, { width, align: "right" });
-      font(true, 9.6).text(plain(title), MARGIN, y, { width: width - whenWidth - 12, continued: Boolean(sub) });
-      if (sub) font(false, 9.2, MUTED).text(plain(`  ${sub}`));
-      doc.moveDown(0.1);
+    // Employer and date follow the title in one run of text, so a parser cannot separate them.
+    row(title, ...details) {
+      font(true, 9.8).text(plain(title), MARGIN, doc.y, { continued: details.length > 0, lineGap: 1 });
+      if (details.length) font(false, 9, MUTED).text(plain(` | ${details.join(" | ")}`));
     },
+    note: (text) => font(false, 9, MUTED).text(plain(text), { lineGap: 1 }),
     bullet(text) {
       const y = doc.y;
-      font(false, 9.2).text("•", MARGIN + 3, y, { lineBreak: false });
-      font(false, 9.2).text(plain(text), MARGIN + 13, y, { width: width - 13, lineGap: 1 });
+      font(false, 9.3).text("•", MARGIN + 3, y, { lineBreak: false });
+      font(false, 9.3).text(plain(text), MARGIN + 13, y, { width: width - 13, lineGap: 1.1 });
       doc.x = MARGIN;
-      doc.moveDown(0.08);
     },
+    gap: () => doc.moveDown(0.25),
   };
 }
 
-const dataProjects = projects.filter((p) => p.result);
-const apps = projects.filter((p) => !p.result);
+const results = projects.filter((p) => p.result);
+const dataProjects = [...results.filter((p) => p.featured), ...results.filter((p) => !p.featured)];
+
+function addExperience(pdf, jobs) {
+  pdf.heading("Experience");
+  jobs.forEach((job, i) => {
+    if (i) pdf.gap();
+    pdf.row(job.title, job.org, job.when);
+    for (const point of job.points) pdf.bullet(point);
+  });
+}
 
 function dataResume(full, brief) {
-  const pdf = startPdf("Aman Chhetri, data resume", "#1f45c4");
-  pdf.header(profile.headline, `linkedin.com/in/amanchhetri7  |  github.com/xeetriaman  |  ${SITE}`);
+  const pdf = startPdf("Aman Chhetri, data resume", "#1f3f8f");
+  pdf.header(profile.headline, [
+    ["linkedin.com/in/amanchhetri7", profile.linkedin],
+    ["github.com/xeetriaman", profile.github],
+    [SITE, `https://${SITE}`],
+  ]);
   pdf.heading("Summary");
   pdf.text(profile.resumeSummary);
   pdf.heading("Skills");
   for (const s of skills) pdf.pair(s.group, s.items.join(", "));
-  pdf.heading("Recent projects");
-  for (const p of dataProjects.slice(0, full)) {
-    pdf.row(p.title, "");
+  pdf.heading("Projects");
+  dataProjects.slice(0, full).forEach((p, i) => {
+    if (i) pdf.gap();
+    pdf.row(p.title);
+    pdf.note(p.stack.join(", "));
     for (const b of p.resume ?? [p.summary]) pdf.bullet(b);
+  });
+  const others = dataProjects.slice(full, full + brief);
+  if (others.length) {
+    pdf.gap();
+    pdf.row("More projects");
   }
-  const earlier = dataProjects.slice(full, full + brief);
-  if (earlier.length) {
-    pdf.row("Earlier projects", `all live at ${SITE}`);
-    for (const p of earlier) pdf.bullet(`${p.title}: ${p.result.value} ${p.result.label}.`);
-  }
-  if (apps.length) pdf.bullet(`Full-stack apps: ${apps.map((a) => a.title).join(", ")} (${apps[0].stack.join(", ")}).`);
-  pdf.heading("Experience");
-  for (const job of experience) {
-    pdf.row(job.title, job.org, job.when);
-    for (const point of job.points) pdf.bullet(point);
-  }
+  for (const p of others) pdf.bullet(`${p.title}: ${p.result.value} ${p.result.label}.`);
+  addExperience(pdf, experience);
   pdf.heading("Education");
-  for (const e of education) pdf.row(e.degree, e.school, e.when);
-  pdf.heading("Certifications");
-  pdf.text([...certifications, "PTE Academic, score 81"].join("  |  "));
+  for (const e of education) {
+    pdf.row(e.degree, e.school, e.when);
+    if (e.units) pdf.note(`Units include ${e.units}`);
+  }
+  pdf.heading("Availability");
+  pdf.text(profile.availability);
   return pdf.doc;
 }
 
 function retailResume() {
-  const pdf = startPdf("Aman Chhetri, retail resume", "#1c6b45", 1.14);
+  const pdf = startPdf("Aman Chhetri, retail resume", "#1c6b45", 1.25);
   pdf.header(retail.headline);
   pdf.heading("Summary");
   pdf.text(retail.resumeSummary);
   pdf.heading("Availability");
   for (const f of facts.filter((f) => f.label !== "Now")) pdf.pair(f.label, f.value);
-  pdf.heading("Experience");
-  for (const job of retailExperience) {
-    pdf.row(job.title, job.org, job.when);
-    for (const point of job.points) pdf.bullet(point);
-  }
+  addExperience(pdf, retailExperience);
   pdf.heading("Skills");
   for (const s of shiftSkills) pdf.pair(s.group, s.items.join(", "));
   pdf.heading("Education");
-  for (const e of education) pdf.row(e.degree, e.school, e.when);
-  pdf.heading("References");
-  pdf.text("Available on request.");
+  const [current] = education;
+  pdf.row(current.degree, current.school, current.when);
   return pdf.doc;
 }
 
@@ -133,8 +146,8 @@ async function save(doc, file) {
   console.log(`Wrote public${file}`);
 }
 
-// Newest projects in full, then as many older ones as fit on the page, a line each.
-const layouts = [3, 2, 1].flatMap((full) => [6, 5, 4].map((brief) => [full, brief])).concat([[2, 2], [1, 2], [1, 0]]);
+// Featured then newest projects in full, then as many others as fit on the page, a line each.
+const layouts = [3, 2, 1].flatMap((full) => [5, 4, 3, 2].map((brief) => [full, brief])).concat([[1, 1], [1, 0]]);
 const fit = layouts.find(([full, brief]) => pages(dataResume(full, brief)) === 1);
 assert(fit, "The data resume does not fit on one page even with one project");
 console.log(`Data resume: ${fit[0]} projects in full, up to ${fit[1]} in brief`);

@@ -1,8 +1,8 @@
 import Link from "next/link";
+import { Lock } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { profile } from "@/data/profile";
-import { retail } from "@/data/retail";
 import { cn } from "@/lib/utils";
 
 export type Track = "data" | "retail";
@@ -20,16 +20,16 @@ const LINKS: Record<Track, { href: string; label: string }[]> = {
     { href: "/#contact", label: "Contact" },
   ],
   retail: [
-    { href: "#experience", label: "Experience" },
-    { href: "#skills", label: "Skills" },
-    { href: "#contact", label: "Contact" },
+    { href: "/retail#experience", label: "Experience" },
+    { href: "/retail#skills", label: "Skills" },
+    { href: "/retail#contact", label: "Contact" },
   ],
 };
 
 export function SiteHeader({ track = "data" }: { track?: Track }) {
   return (
     <header className="sticky top-0 z-40 border-b bg-background">
-      <div className="container flex h-16 items-center gap-4">
+      <div className="container flex h-16 items-center gap-2 sm:gap-4">
         <Link href="/" className="text-lg font-extrabold tracking-tight">
           {profile.name}
         </Link>
@@ -40,7 +40,7 @@ export function SiteHeader({ track = "data" }: { track?: Track }) {
               href={t.href}
               aria-current={t.key === track ? "true" : undefined}
               className={cn(
-                "rounded-[4px] px-3 py-1.5 transition-colors",
+                "rounded-[4px] px-2.5 py-1.5 sm:px-3 transition-colors",
                 t.key === track ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
               )}
             >
@@ -57,9 +57,13 @@ export function SiteHeader({ track = "data" }: { track?: Track }) {
         </nav>
         <div className="ml-auto flex items-center gap-1 md:ml-2">
           <Button asChild size="sm" variant="outline" className="hidden sm:inline-flex">
-            <a href={track === "retail" ? retail.resume : profile.resume} download>
-              Resume
-            </a>
+            <Link href={track === "retail" ? "/retail/resume" : "/resume"}>Resume</Link>
+          </Button>
+          {/* Only in the home-screen app; everyone else has the footer link. */}
+          <Button asChild variant="ghost" size="icon" className="hidden [@media(display-mode:standalone)]:inline-flex">
+            <Link href="/admin" prefetch={false} aria-label="Admin">
+              <Lock />
+            </Link>
           </Button>
           <ThemeToggle />
         </div>

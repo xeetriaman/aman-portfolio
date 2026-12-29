@@ -1,4 +1,5 @@
-import { Github, Linkedin } from "lucide-react";
+import Link from "next/link";
+import { Github, Linkedin, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { education, profile } from "@/data/profile";
 
@@ -12,9 +13,7 @@ export function Hero({ title, intro, resume, resumeLabel, facts }: { title: stri
         <p className="mt-6 max-w-[54ch] text-lg leading-relaxed text-muted-foreground">{intro}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Button asChild size="lg">
-            <a href={resume} download>
-              {resumeLabel}
-            </a>
+            <Link href={resume}>{resumeLabel}</Link>
           </Button>
           <Button asChild variant="outline" size="lg">
             <a href={`mailto:${profile.email}`}>Email me</a>
@@ -128,8 +127,15 @@ export function Contact({ title, text, showLinks = false }: { title: string; tex
 
 export function SiteFooter() {
   return (
-    <footer className="container py-8 text-sm text-muted-foreground">
-      © {new Date().getFullYear()} {profile.name}
+    <footer className="container flex items-center justify-between py-6 text-sm text-muted-foreground">
+      <span>
+        © {new Date().getFullYear()} {profile.name}
+      </span>
+      <Button asChild variant="ghost" size="icon">
+        <Link href="/admin" prefetch={false} aria-label="Admin">
+          <Lock />
+        </Link>
+      </Button>
     </footer>
   );
 }

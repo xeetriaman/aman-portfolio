@@ -5,7 +5,7 @@ export const retail = {
   intro:
     "I'm a meat assistant at Harris Farm Markets, serving more than 100 customers a shift and looking after the stock behind the counter. I like a fast team, and I learn quickly.",
   resumeSummary:
-    "International student in the Master of Data Science at Macquarie University, working at Harris Farm Markets. I serve 100+ customers a shift and work out the back, receiving and checking stock and keeping the cold room organised. I enjoy fast-paced teams and I'm keen to learn.",
+    "Meat assistant at Harris Farm Markets, looking after customers in busy periods and the stock behind the counter. International student, available 7 days a week during my university break and looking for casual or part-time work.",
 };
 
 export const facts = [
@@ -14,14 +14,13 @@ export const facts = [
   { label: "From March", value: "5 days a week, around my uni timetable" },
   { label: "Notice", value: "1 week" },
   { label: "Licence", value: "Driver's licence" },
-  { label: "English", value: "PTE Academic, score 81" },
 ];
 
 export const shiftSkills = [
-  { group: "Customers", items: ["Serving 100+ customers a shift", "answering questions and product advice", "a clean, well-presented counter"] },
+  { group: "Customers", items: ["Answering questions", "product advice", "a clean, well-presented counter"] },
   { group: "Fresh food", items: ["Preparing, packing and labelling", "food safety and hygiene", "safe use of equipment"] },
   { group: "Stock", items: ["Receiving deliveries and breaking down pallets", "rotating stock in the cold room", "stocktakes", "restocking and merchandising", "pricing and markdowns"] },
-  { group: "Team", items: ["Teamwork and reliability", "energy and pace", "manual handling"] },
+  { group: "Team", items: ["Teamwork and reliability", "manual handling"] },
 ];
 
 export const retailExperience = [
@@ -35,11 +34,5 @@ export const retailExperience = [
       "Handle pricing, markdowns and restocking.",
       "Receive stock, break down pallets, rotate stock in the cold room and help with stocktakes.",
     ],
-  },
-  {
-    when: "Dec 2024 – Sep 2025",
-    title: "Technology internships",
-    org: "Kathmandu, Nepal",
-    points: ["Three internships in web development and data science."],
   },
 ];

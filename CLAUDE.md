@@ -33,7 +33,7 @@ Data and retail never mix. `/` and `data/profile.ts` are data; `/retail` and `da
 
 The admin has one set of rules for lists: `lib/admin/jobs.ts` holds the filters, sorting, search and the meaning of "applied" and "heard back", used by the jobs page, the figures and the CSV export. Keep new views on it.
 
-`npm run build` rewrites both resume PDFs in `public/` from those files. Commit them with the change. Give a new project two `resume` bullets; without them the resume uses its `summary`.
+`npm run build` rewrites both resume PDFs in `public/` from those files. Commit them with the change. Give a new project two `resume` bullets; without them the resume uses its `summary`. Mark a project `featured: true` to keep it at the top of the resume in full; new ones otherwise get a line under "More projects".
 
 ## Project pages
 

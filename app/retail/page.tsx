@@ -13,7 +13,7 @@ export default function RetailPage() {
     <div data-track="retail">
       <SiteHeader track="retail" />
       <main id="top">
-        <Hero title="I look after customers and the stock behind the counter." intro={retail.intro} resume={retail.resume} resumeLabel="Download retail resume" facts={facts} />
+        <Hero title="I look after customers and the stock behind the counter." intro={retail.intro} resume="/retail/resume" resumeLabel="View retail resume" facts={facts} />
 
         <Row id="experience" title="Experience">
           <ExperienceList jobs={retailExperience} />

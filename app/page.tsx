@@ -18,7 +18,7 @@ export default function Home() {
     <>
       <SiteHeader />
       <main id="top">
-        <Hero title="I analyse data and build the apps that show it." intro={profile.lede} resume={profile.resume} resumeLabel="Download data resume" facts={facts} />
+        <Hero title="I analyse data and build the apps that show it." intro={profile.lede} resume="/resume" resumeLabel="View data resume" facts={facts} />
 
         <section className="border-t pt-16">
           <div className="container">

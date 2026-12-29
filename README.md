@@ -27,7 +27,7 @@ The site has two tracks that never mix:
 
 ## Resumes
 
-`npm run build` writes both PDFs in `public/` from those two files, so a new project is on the next resume download without extra work. The newest projects get their `resume` bullets (or their `summary` if there are none) and older ones a line each, always on one page. To write them without a build: `node scripts/build-resumes.mjs`.
+`npm run build` writes both PDFs in `public/` from those two files, so a new project is on the next resume download without extra work. Projects marked `featured` come first with their `resume` bullets (or their `summary` if there are none), then the newest, and the rest get a line each, always on one page. To write them without a build: `node scripts/build-resumes.mjs`.
 
 ## Project structure
 
