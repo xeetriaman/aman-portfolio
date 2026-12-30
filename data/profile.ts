@@ -99,6 +99,21 @@ export type Project = {
 // The resume PDF is rebuilt from this list on every build (scripts/build-resumes.mjs).
 export const projects: Project[] = [
   {
+    title: "NSW Council Finances: Deficits and Financial Health, 2019-20 to 2025-26",
+    result: { value: "73.0%", label: "of NSW councils ran an operating deficit in 2024-25; nine did in all seven years" },
+    summary:
+      "Financial ratio analysis of all 128 NSW councils over seven years of Office of Local Government data, with operating margins, grant dependence and asset renewal measured against OLG benchmarks in SQL. Large rural councils run deficits most often, in 2025-26 only 23.6% renewed assets as fast as they wore out, and a backtested model of next year's deficit did not beat \"same as last year\".",
+    resume: [
+      "Analysed seven years of financial data for all 128 NSW councils in SQL and Python, finding 73.0% ran an operating deficit in 2024-25 and nine were in deficit every year.",
+      "Backtested a logistic regression for next year's deficit against a \"same as last year\" baseline over three years (66.1% vs 66.5% correct) and reported that it did not beat it.",
+    ],
+    stack: ["Python", "SQL", "Financial analysis", "Financial ratios", "scikit-learn"],
+    links: [
+      { label: "Open dashboard", href: "/projects/nsw-council-finances" },
+      { label: "Code and SQL", href: "https://github.com/xeetriaman/data-projects/tree/main/nsw-council-finances" },
+    ],
+  },
+  {
     title: "What Stops NSW Parents Using Childcare? A Choice Survey Analysis, 2023",
     result: { value: "34.9%", label: "of the time parents picked high out-of-pocket costs as the biggest of nine barriers" },
     summary:
